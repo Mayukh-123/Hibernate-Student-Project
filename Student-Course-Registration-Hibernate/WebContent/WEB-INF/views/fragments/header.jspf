@@ -1,0 +1,36 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<header class="site-header">
+    <a class="brand" href="${pageContext.request.contextPath}/index.jsp">
+        <span class="brand-mark">C</span>
+        CampusConnect
+    </a>
+
+    <nav class="main-nav">
+        <c:choose>
+            <c:when test="${sessionScope.role eq 'STUDENT'}">
+                <a href="${pageContext.request.contextPath}/courses">Courses</a>
+                <a href="${pageContext.request.contextPath}/my-courses">My Courses</a>
+                <span class="nav-user">
+                    <c:out value="${sessionScope.studentName}"/>
+                </span>
+                <form action="${pageContext.request.contextPath}/logout" method="post">
+                    <button class="nav-button" type="submit">Logout</button>
+                </form>
+            </c:when>
+            <c:when test="${sessionScope.role eq 'ADMIN'}">
+                <a href="${pageContext.request.contextPath}/admin/dashboard">Dashboard</a>
+                <span class="nav-user">
+                    <c:out value="${sessionScope.adminName}"/>
+                </span>
+                <form action="${pageContext.request.contextPath}/logout" method="post">
+                    <button class="nav-button" type="submit">Logout</button>
+                </form>
+            </c:when>
+            <c:otherwise>
+                <a href="${pageContext.request.contextPath}/login">Student Login</a>
+                <a href="${pageContext.request.contextPath}/register">Register</a>
+                <a href="${pageContext.request.contextPath}/admin/login">Admin</a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+</header>

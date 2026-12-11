@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-icon">S</span><span>Student<span class="brand-light">Hub</span></span></div>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link active" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg> Overview</a>
+        <a class="nav-link" href="#students"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6"/></svg> Students</a>
+
+<div class="sidebar-bottom"><div class="avatar">A</div><div><strong>Administrator</strong><small>Management Portal</small></div></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div><span class="eyebrow">ACADEMIC MANAGEMENT</span><h1>Overview</h1></div>
+            <div class="top-right"><span class="status-dot"></span> System online <span class="top-avatar">A</span></div>
+        </header>
+
+        <section class="welcome">
+            <div><span class="welcome-tag">STUDENT MANAGEMENT SYSTEM</span><h2>Good day, Administrator.</h2><p>Manage student records, departments and courses in one place.</p></div>
+            <div class="welcome-mark">S</div>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card"><div class="stat-top"><span>Total Students</span><span class="stat-icon purple"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m2-13a4 4 0 0 1 0 8"/></svg></span></div><strong id="totalStudents">—</strong><small>Registered students</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Departments</span><span class="stat-icon teal"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1"/></svg></span></div><strong id="totalDepartments">—</strong><small>Academic departments</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon orange"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 4.5v17"/></svg></span></div><strong id="totalCourses">—</strong><small>Available courses</small></article>
+        </section>
+
+        <section class="panel" id="students">
+            <div class="panel-heading"><div><span class="eyebrow">DIRECTORY</span><h2>Student Records</h2><p>View and manage registered students.</p></div><button class="primary-btn" onclick="openModal()">+ Add Student</button></div>
+            <div class="toolbar"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Search students..." oninput="renderStudents()"></div><select id="deptFilter" onchange="loadStudents()"><option value="">All departments</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>EMAIL</th><th>AGE</th><th>DEPARTMENT</th><th>COURSES</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"><tr><td colspan="6" class="empty">Loading records...</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="recordCount">Loading...</span><div class="pagination"><button id="prev" onclick="changePage(-1)" aria-label="Previous page">←</button><span id="pageLabel">1</span><button id="next" onclick="changePage(1)" aria-label="Next page">→</button></div></div>
+        </section>
+        <footer>StudentHub <span>·</span> Student Management API</footer>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="modal">
+    <div class="modal">
+        <div class="modal-head"><div><span class="eyebrow">STUDENT DETAILS</span><h2 id="modalTitle">Add Student</h2></div><button class="close-btn" onclick="closeModal()">×</button></div>
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+            <label>Full name<input id="name" required placeholder="Enter student name"></label>
+            <label>Email address<input id="email" type="email" required placeholder="student@example.com"></label>
+            <div class="form-row"><label>Age<input id="age" type="number" min="1" max="100" placeholder="Age"></label><label>Department<select id="department" required></select></label></div>
+            <label>Courses<select id="courses" multiple size="4"></select><small class="hint">Hold Ctrl to select multiple courses.</small></label>
+            <div class="form-actions"><button type="button" class="secondary-btn" onclick="closeModal()">Cancel</button><button class="primary-btn" type="submit">Save Student</button></div>
+        </form>
+    </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
+
+

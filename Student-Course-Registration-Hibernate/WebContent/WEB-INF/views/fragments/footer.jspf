@@ -1,0 +1,10 @@
+<footer class="site-footer">
+    <span>CampusConnect</span>
+    <span>Online Student Course Registration &amp; Management System</span>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    window.APP_CONTEXT = "${pageContext.request.contextPath}";
+</script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js?v=3"></script>

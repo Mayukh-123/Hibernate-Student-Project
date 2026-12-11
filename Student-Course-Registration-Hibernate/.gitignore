@@ -1,0 +1,37 @@
+# Maven build output
+target/
+
+# Java compiled files
+*.class
+*.jar~
+
+# WAR build output
+*.war
+
+# Environment files and credentials
+.env
+.env.*
+*.secret
+*.credentials
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.old
+
+# IDE metadata
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# JVM crash reports
+hs_err_pid*

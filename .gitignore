@@ -1,0 +1,42 @@
+﻿# Maven and Java build output
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# Credentials and environment files
+.env
+.env.*
+*.secret
+*.credentials
+*.keystore
+*.jks
+
+# Logs and temporary files
+*.log
+logs/
+*-error.txt
+*.tmp
+*.bak
+*.swp
+*.old
+hs_err_pid*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tool-generated modernization runtime
+.github/modernize/
+
+# Generated runtime logs
+*-log.txt
